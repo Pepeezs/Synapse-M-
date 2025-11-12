@@ -24,11 +24,9 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)
     {
-        // Verifica se o e-mail já está cadastrado
         if (await _db.Users.AnyAsync(u => u.Email == dto.Email))
             return BadRequest("E-mail já cadastrado.");
 
-        // Cria o usuário com senha criptografada
         var user = new User
         {
             Nome = dto.Nome,
@@ -41,7 +39,6 @@ public class AuthController : ControllerBase
         _db.Users.Add(user);
         await _db.SaveChangesAsync();
 
-        // Gera token JWT
         var token = _jwt.GenerateToken(user);
         return Ok(new { token, user = new { user.Id, user.Nome, user.Email, user.Perfil } });
     }
@@ -53,7 +50,6 @@ public class AuthController : ControllerBase
         if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Senha, user.SenhaHash))
             return Unauthorized("Credenciais inválidas.");
 
-        // Gera token JWT
         var token = _jwt.GenerateToken(user);
         return Ok(new { token, user = new { user.Id, user.Nome, user.Email, user.Perfil } });
     }

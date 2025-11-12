@@ -24,9 +24,6 @@ namespace SynapseSupport.Controllers
             return Ok(resposta);
         }
 
-        /// <summary>
-        /// Envia uma descrição de problema técnico e obtém uma sugestão.
-        /// </summary>
         [HttpPost("suggestion")]
         public async Task<IActionResult> Suggestion([FromBody] string descricao)
         {

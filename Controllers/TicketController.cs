@@ -38,11 +38,11 @@ public class TicketController : ControllerBase
         _db.Tickets.Add(ticket);
         await _db.SaveChangesAsync();
 
-        // Gera sugestão IA em background
+
         _ = Task.Run(async () =>
         {
             try { await _ai.GetSuggestionAsync(dto.Descricao, ticket.Id); }
-            catch { /* log silencioso */ }
+            catch {  }
         });
 
         return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, ticket);

@@ -15,7 +15,6 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Índices únicos
         modelBuilder.Entity<User>()
             .HasIndex(u => u.Email)
             .IsUnique();

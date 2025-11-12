@@ -10,7 +10,7 @@ public class Solution
     public DateTime DataHora { get; set; } = DateTime.UtcNow;
 
     [MaxLength(1000)]
-    public string Descricao { get; set; } = null!; // aqui será a "resposta" do ticket
+    public string Descricao { get; set; } = null!;
 
     public int TicketId { get; set; }
 
